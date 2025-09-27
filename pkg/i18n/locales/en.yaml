@@ -1,0 +1,82 @@
+# xcommon CLI i18n (English)
+
+help: "show help"
+version: "show version"
+json_output: "output as JSON"
+language: "language (en|zh)"
+app.title: "{app}"
+usage.title: "Usage"
+
+usage: |
+  xcommon - common CLI
+
+  Usage:
+    xcommon -h | -help
+    xcommon -version
+    xcommon demo <cli|i18n|log|cfg|fsx|codec|http>
+    xcommon time <now|parse> [options]
+    xcommon ts   <now|to|from> [options]
+
+  For detailed help:
+    xcommon help
+    xcommon time -h
+    xcommon ts -h
+
+usage_demo: |
+  demo sections:
+    cli     - show basic CLI switches
+    i18n    - print i18n example lines
+    log     - emit logs with default logger
+    cfg     - print discovered config path
+    fsx     - write a temp file and show sha256
+    codec   - write/read a small JSON file
+    http    - build health/readiness handlers
+
+usage_time: |
+  time subcommands:
+
+    time now
+      -tz   <iana|alias>   output timezone (default: Asia/Shanghai)
+      -fmt  <layout>       output layout   (default: "2006-01-02 15:04:05")
+
+    time parse
+      -in     <string>     input wall-clock time string (required)
+      -from   <iana|alias> input timezone (default: UTC)
+      -to     <iana|alias> output timezone (default: Asia/Shanghai)
+      -fmt    <layout>     output layout   (default: "2006-01-02 15:04:05")
+      -flex                use flexible multi-layout parsing
+      -layout <layout>     exact parse layout when -flex=false (default same as -fmt)
+
+usage_ts: |
+  ts subcommands:
+
+    ts now
+      -unit  sec|ms|ns     unit of timestamp (default: ms)
+
+    ts to                   timestamp -> time
+      -v     <int>         timestamp value (required)
+      -unit  sec|ms|ns     unit of the input timestamp (default: ms)
+      -tz    <iana|alias>  output timezone (default: Asia/Shanghai)
+      -fmt   <layout>      output layout   (default: "2006-01-02 15:04:05")
+
+    ts from                 time -> timestamp
+      -in    <string>      input time string (required)
+      -tz    <iana|alias>  parse timezone (default: Asia/Shanghai)
+      -layout <layout>     parse layout   (default: "2006-01-02 15:04:05")
+      -unit  sec|ms|ns     output unit (default: ms)
+
+alias_note: |
+  Timezone aliases:
+    Asia/Shanghai | cn | china
+    UTC | utc
+    America/New_York | et | est | edt | useast
+    America/Los_Angeles | pt | pst | pdt | uswest
+
+error_missing_command: "missing command"
+error_unknown_command: "unknown command: {cmd}"
+error_missing_subcommand: "{cmd}: missing subcommand {expect}"
+error_missing_arg: "missing argument: {arg}"
+error_invalid_timezone: "invalid timezone: {tz}"
+error_invalid_unit: "invalid -unit, want sec|ms|ns"
+error_parse_failed: "parse failed: {err}"
+hint_usage: "see usage below"

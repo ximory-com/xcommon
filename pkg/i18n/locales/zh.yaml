@@ -1,0 +1,82 @@
+# xcommon CLI i18n (中文)
+
+help: "帮助"
+version: "版本"
+json_output: "JSON 输出"
+language: "语言（en|zh）"
+app.title: "{app}"
+usage.title: "用法"
+
+usage: |
+  xcommon - 公共命令行工具
+
+  用法:
+    xcommon -h | -help
+    xcommon -version
+    xcommon demo <cli|i18n|log|cfg|fsx|codec|http>
+    xcommon time <now|parse> [参数]
+    xcommon ts   <now|to|from> [参数]
+
+  查看详细帮助:
+    xcommon help
+    xcommon time -h
+    xcommon ts -h
+
+usage_demo: |
+  demo 可选模块:
+    cli     - 展示基础开关
+    i18n    - 打印多语言示例
+    log     - 以默认配置输出日志
+    cfg     - 打印发现到的配置路径
+    fsx     - 写入临时文件并输出 sha256
+    codec   - 写入/读取一个 JSON 示例
+    http    - 构建健康/就绪探针处理器
+
+usage_time: |
+  time 子命令:
+
+    time now
+      -tz   <iana|alias>   输出时区（默认: Asia/Shanghai）
+      -fmt  <layout>       输出布局（默认: "2006-01-02 15:04:05"）
+
+    time parse
+      -in     <string>     输入“墙上时间”字符串（必填）
+      -from   <iana|alias> 输入时区（默认: UTC）
+      -to     <iana|alias> 输出时区（默认: Asia/Shanghai）
+      -fmt    <layout>     输出布局（默认: "2006-01-02 15:04:05"）
+      -flex                使用多布局容错解析
+      -layout <layout>     当 -flex=false 时使用的精确解析布局（默认同 -fmt）
+
+usage_ts: |
+  ts 子命令:
+
+    ts now
+      -unit  sec|ms|ns     时间戳单位（默认: ms）
+
+    ts to                   时间戳 → 时间
+      -v     <int>         时间戳（必填）
+      -unit  sec|ms|ns     输入时间戳的单位（默认: ms）
+      -tz    <iana|alias>  输出时区（默认: Asia/Shanghai）
+      -fmt   <layout>      输出布局（默认: "2006-01-02 15:04:05"）
+
+    ts from                 时间 → 时间戳
+      -in    <string>      输入时间字符串（必填）
+      -tz    <iana|alias>  解析时区（默认: Asia/Shanghai）
+      -layout <layout>     解析布局（默认: "2006-01-02 15:04:05"）
+      -unit  sec|ms|ns     输出单位（默认: ms）
+
+alias_note: |
+  时区别名:
+    Asia/Shanghai | cn | china
+    UTC | utc
+    America/New_York | et | est | edt | useast
+    America/Los_Angeles | pt | pst | pdt | uswest
+
+error_missing_command: "缺少命令"
+error_unknown_command: "未知命令: {cmd}"
+error_missing_subcommand: "{cmd}: 缺少子命令 {expect}"
+error_missing_arg: "缺少参数: {arg}"
+error_invalid_timezone: "非法时区: {tz}"
+error_invalid_unit: "非法单位：应为 sec|ms|ns"
+error_parse_failed: "解析失败：{err}"
+hint_usage: "请参考下方用法说明"
