@@ -1,3 +1,8 @@
+## v0.1.0 - 2025-09-27
+
+- chore: init repo (c7e3007)
+
+---
 # Changelog
 
 All notable changes to this project will be documented in this file.
